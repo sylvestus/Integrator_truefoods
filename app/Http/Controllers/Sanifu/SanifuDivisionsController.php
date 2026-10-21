@@ -20,7 +20,7 @@ class SanifuDivisionsController extends Controller
     /**
      * Get divisions (NetSuite departments) using vw_rl_get_divisions RESTlet
      *
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/truefoods-sanifu/get/divisions",
      *     tags={"Divisions"},
      *     summary="Get Divisions",

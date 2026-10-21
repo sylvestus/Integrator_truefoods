@@ -20,7 +20,7 @@ class SanifuCostCentersController extends Controller
     /**
      * Get cost centers (NetSuite classes) using vw_rl_get_cost_centers RESTlet
      *
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/truefoods-sanifu/get/cost-centers",
      *     tags={"Cost Centers"},
      *     summary="Get Cost Centers",

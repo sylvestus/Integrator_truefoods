@@ -29,21 +29,21 @@ Route::middleware('auth:api')->group(function () {
 
     // Truefoods - Sanifu API endpoints
     
-    Route::post('truefoods-sanifu/get/items', [\App\Http\Controllers\Sanifu\SanifuItemsController::class, 'getItems']);
-    Route::post('truefoods-sanifu/get/uom-conversion', [\App\Http\Controllers\Sanifu\SanifuItemsController::class, 'getUomConversion']);
-    Route::post('truefoods-sanifu/get/customers', [\App\Http\Controllers\Sanifu\SanifuCustomersController::class, 'getCustomers']);
-    Route::post('truefoods-sanifu/get/customer-purchases', [\App\Http\Controllers\Sanifu\SanifuCustomersController::class, 'getCustomerPurchases']);
-    Route::post('truefoods-sanifu/get/shipping-addresses', [\App\Http\Controllers\Sanifu\SanifuCustomersController::class, 'getShippingAddresses']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/items', [\App\Http\Controllers\Sanifu\SanifuItemsController::class, 'getItems']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/uom-conversion', [\App\Http\Controllers\Sanifu\SanifuItemsController::class, 'getUomConversion']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/customers', [\App\Http\Controllers\Sanifu\SanifuCustomersController::class, 'getCustomers']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/customer-purchases', [\App\Http\Controllers\Sanifu\SanifuCustomersController::class, 'getCustomerPurchases']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/shipping-addresses', [\App\Http\Controllers\Sanifu\SanifuCustomersController::class, 'getShippingAddresses']);
     Route::post('truefoods-sanifu/create/sales-order', [\App\Http\Controllers\Sanifu\SanifuCustomersController::class, 'createSalesOrder']);
     Route::post('truefoods-sanifu/update/sales-order', [\App\Http\Controllers\Sanifu\SanifuCustomersController::class, 'updateSalesOrder']);
-    Route::post('truefoods-sanifu/get/estimates', [\App\Http\Controllers\Sanifu\SanifuEstimatesController::class, 'getEstimates']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/estimates', [\App\Http\Controllers\Sanifu\SanifuEstimatesController::class, 'getEstimates']);
     Route::post('truefoods-sanifu/create/estimate', [\App\Http\Controllers\Sanifu\SanifuEstimatesController::class, 'createEstimate']);
-    Route::post('truefoods-sanifu/get/locations', [\App\Http\Controllers\Sanifu\SanifuLocationsController::class, 'getLocations']);
-    Route::post('truefoods-sanifu/get/vendors', [\App\Http\Controllers\Sanifu\SanifuVendorsController::class, 'getVendors']);
-    Route::post('truefoods-sanifu/get/accounts', [\App\Http\Controllers\Sanifu\SanifuAccountsController::class, 'getAccounts']);
-    Route::post('truefoods-sanifu/get/divisions', [\App\Http\Controllers\Sanifu\SanifuDivisionsController::class, 'getDivisions']);
-    Route::post('truefoods-sanifu/get/cost-centers', [\App\Http\Controllers\Sanifu\SanifuCostCentersController::class, 'getCostCenters']);
-    Route::post('truefoods-sanifu/get/raw-materials', [\App\Http\Controllers\Sanifu\SanifuRawMaterialsController::class, 'getRawMaterials']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/locations', [\App\Http\Controllers\Sanifu\SanifuLocationsController::class, 'getLocations']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/vendors', [\App\Http\Controllers\Sanifu\SanifuVendorsController::class, 'getVendors']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/accounts', [\App\Http\Controllers\Sanifu\SanifuAccountsController::class, 'getAccounts']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/divisions', [\App\Http\Controllers\Sanifu\SanifuDivisionsController::class, 'getDivisions']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/cost-centers', [\App\Http\Controllers\Sanifu\SanifuCostCentersController::class, 'getCostCenters']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/raw-materials', [\App\Http\Controllers\Sanifu\SanifuRawMaterialsController::class, 'getRawMaterials']);
 
 
     Route::post('sales_order', PostController::class);

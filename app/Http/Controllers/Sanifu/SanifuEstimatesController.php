@@ -20,7 +20,7 @@ class SanifuEstimatesController extends Controller
     /**
      * Get estimates from NetSuite using ss_rl_get_estimates RESTlet
      *
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/truefoods-sanifu/get/estimates",
      *     tags={"Estimates"},
      *     summary="Get Estimates",

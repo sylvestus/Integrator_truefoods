@@ -20,7 +20,7 @@ class SanifuVendorsController extends Controller
     /**
      * Get vendors from NetSuite using vw_rl_get_vendors RESTlet
      *
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/truefoods-sanifu/get/vendors",
      *     tags={"Vendors"},
      *     summary="Get Vendors",

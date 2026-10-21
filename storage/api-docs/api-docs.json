@@ -61,13 +61,13 @@
             }
         },
         "/api/truefoods-sanifu/get/accounts": {
-            "post": {
+            "get": {
                 "tags": [
                     "Accounts"
                 ],
                 "summary": "Get Accounts",
                 "description": "Retrieve a paginated list of GL accounts. By default only active, non-summary Expense accounts (used for vendor services) are returned",
-                "operationId": "4520b9c014a435c128a0c01eaea07239",
+                "operationId": "cc6b4ec8607f4d847ee70ded5587dcd7",
                 "parameters": [
                     {
                         "name": "company_id",
@@ -231,13 +231,13 @@
             }
         },
         "/api/truefoods-sanifu/get/cost-centers": {
-            "post": {
+            "get": {
                 "tags": [
                     "Cost Centers"
                 ],
                 "summary": "Get Cost Centers",
                 "description": "Retrieve a paginated list of cost centers (NetSuite classes) with optional filters. Use costCenterId as the classId value on sales orders and estimates",
-                "operationId": "1ea0e55aedd8fdef41b97426480c175e",
+                "operationId": "38077d2d25734d05f7f3aaf9f9d91c7b",
                 "parameters": [
                     {
                         "name": "company_id",
@@ -361,13 +361,13 @@
             }
         },
         "/api/truefoods-sanifu/get/customers": {
-            "post": {
+            "get": {
                 "tags": [
                     "Customers"
                 ],
                 "summary": "Get Customers",
                 "description": "Retrieve a paginated list of customers with optional filters",
-                "operationId": "f77e7776dc6e85b6fc5722d114396172",
+                "operationId": "14b5ed5e39f0495239632df2d5212d01",
                 "parameters": [
                     {
                         "name": "company_id",
@@ -469,13 +469,13 @@
             }
         },
         "/api/truefoods-sanifu/get/customer-purchases": {
-            "post": {
+            "get": {
                 "tags": [
                     "Customers"
                 ],
                 "summary": "Get Customer Purchases",
                 "description": "Retrieve purchase history for a specific customer",
-                "operationId": "e51c4b56493e6a57ca209e4148f21e9e",
+                "operationId": "6eb26d8cd8137e64b8c016b72828540c",
                 "parameters": [
                     {
                         "name": "company_id",
@@ -969,67 +969,97 @@
             }
         },
         "/api/truefoods-sanifu/get/shipping-addresses": {
-            "post": {
+            "get": {
                 "tags": [
                     "Customers"
                 ],
                 "summary": "Get Shipping Addresses",
                 "description": "Retrieve a paginated list of shipping addresses with optional filters",
-                "operationId": "8802a4bb0d77a56187f5ec21fc075f9e",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "required": [
-                                    "company_id",
-                                    "environment"
-                                ],
-                                "properties": {
-                                    "company_id": {
-                                        "description": "(mandatory) Company identifier",
-                                        "type": "integer"
-                                    },
-                                    "environment": {
-                                        "description": "(mandatory) Environment type",
-                                        "type": "string",
-                                        "enum": [
-                                            "sandbox",
-                                            "production"
-                                        ]
-                                    },
-                                    "page": {
-                                        "description": "Page number for pagination",
-                                        "type": "integer",
-                                        "default": 1
-                                    },
-                                    "pageSize": {
-                                        "description": "Number of records per page (max 1000)",
-                                        "type": "integer",
-                                        "default": 50
-                                    },
-                                    "customerId": {
-                                        "description": "Filter by customer internal ID",
-                                        "type": "string"
-                                    },
-                                    "country": {
-                                        "description": "Filter by country code (e.g., KE, US)",
-                                        "type": "string"
-                                    },
-                                    "city": {
-                                        "description": "Filter by city name (contains)",
-                                        "type": "string"
-                                    },
-                                    "defaultShipping": {
-                                        "description": "Filter by default shipping addresses only",
-                                        "type": "boolean"
-                                    }
-                                },
-                                "type": "object"
-                            }
+                "operationId": "429429344249ac10aef9be2c5e108101",
+                "parameters": [
+                    {
+                        "name": "company_id",
+                        "in": "query",
+                        "description": "(mandatory) Company identifier",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 6
+                    },
+                    {
+                        "name": "environment",
+                        "in": "query",
+                        "description": "(mandatory) Environment type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sandbox",
+                                "production"
+                            ]
+                        },
+                        "example": "sandbox"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        },
+                        "example": 1
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "description": "Number of records per page (max 1000)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 50
+                        },
+                        "example": 50
+                    },
+                    {
+                        "name": "customerId",
+                        "in": "query",
+                        "description": "Filter by customer internal ID",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "country",
+                        "in": "query",
+                        "description": "Filter by country code (e.g., KE, US)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "city",
+                        "in": "query",
+                        "description": "Filter by city name (contains)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "defaultShipping",
+                        "in": "query",
+                        "description": "Filter by default shipping addresses only",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
                         }
                     }
-                },
+                ],
                 "responses": {
                     "200": {
                         "description": "Successful response"
@@ -1049,13 +1079,13 @@
             }
         },
         "/api/truefoods-sanifu/get/divisions": {
-            "post": {
+            "get": {
                 "tags": [
                     "Divisions"
                 ],
                 "summary": "Get Divisions",
                 "description": "Retrieve a paginated list of divisions (NetSuite departments) with optional filters. Use divisionId as the department value on sales orders and estimates",
-                "operationId": "9a3072d12792ad2e9492a001edc79381",
+                "operationId": "53a5559b31104989115b38b42826e9d6",
                 "parameters": [
                     {
                         "name": "company_id",
@@ -1179,13 +1209,13 @@
             }
         },
         "/api/truefoods-sanifu/get/estimates": {
-            "post": {
+            "get": {
                 "tags": [
                     "Estimates"
                 ],
                 "summary": "Get Estimates",
                 "description": "Retrieve a paginated list of estimates with optional filters",
-                "operationId": "aa06c42c6a6e174341224cedfb6c018e",
+                "operationId": "e251bfa009abaa0286848bd577991ef6",
                 "parameters": [
                     {
                         "name": "company_id",
@@ -1589,13 +1619,13 @@
             }
         },
         "/api/truefoods-sanifu/get/items": {
-            "post": {
+            "get": {
                 "tags": [
                     "Items"
                 ],
                 "summary": "Get Items",
                 "description": "Retrieve a paginated list of items with optional filters",
-                "operationId": "ad2ecaddc98c7a97d3dac7e252f61906",
+                "operationId": "58dea122846f3d5f8347b93fa7b5e534",
                 "parameters": [
                     {
                         "name": "company_id",
@@ -1720,53 +1750,66 @@
             }
         },
         "/api/truefoods-sanifu/get/uom-conversion": {
-            "post": {
+            "get": {
                 "tags": [
                     "Items"
                 ],
                 "summary": "Get UOM Conversion",
                 "description": "Get unit of measure conversion data. No parameters: Get all unit types. unitTypeId: Get all units for a specific unit type. unitTypeId + unitName: Get conversion rate for a specific unit. itemId: Get units from an item's unit type.",
-                "operationId": "80d68219c05c4233e3a4c4a1551b7b6d",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "required": [
-                                    "company_id",
-                                    "environment"
-                                ],
-                                "properties": {
-                                    "company_id": {
-                                        "description": "(mandatory) Company identifier",
-                                        "type": "integer"
-                                    },
-                                    "environment": {
-                                        "description": "(mandatory) Environment type",
-                                        "type": "string",
-                                        "enum": [
-                                            "sandbox",
-                                            "production"
-                                        ]
-                                    },
-                                    "unitTypeId": {
-                                        "description": "Unit type internal ID",
-                                        "type": "string"
-                                    },
-                                    "unitName": {
-                                        "description": "Specific unit name to get conversion rate for",
-                                        "type": "string"
-                                    },
-                                    "itemId": {
-                                        "description": "Item internal ID to get its unit type",
-                                        "type": "string"
-                                    }
-                                },
-                                "type": "object"
-                            }
+                "operationId": "1b67acdfbb0e69da0e7e8ea24eef3e8f",
+                "parameters": [
+                    {
+                        "name": "company_id",
+                        "in": "query",
+                        "description": "(mandatory) Company identifier",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 6
+                    },
+                    {
+                        "name": "environment",
+                        "in": "query",
+                        "description": "(mandatory) Environment type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sandbox",
+                                "production"
+                            ]
+                        },
+                        "example": "sandbox"
+                    },
+                    {
+                        "name": "unitTypeId",
+                        "in": "query",
+                        "description": "Unit type internal ID",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "unitName",
+                        "in": "query",
+                        "description": "Specific unit name to get conversion rate for",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "itemId",
+                        "in": "query",
+                        "description": "Item internal ID to get its unit type",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
                         }
                     }
-                },
+                ],
                 "responses": {
                     "200": {
                         "description": "Successful response"
@@ -1786,13 +1829,13 @@
             }
         },
         "/api/truefoods-sanifu/get/locations": {
-            "post": {
+            "get": {
                 "tags": [
                     "Locations"
                 ],
                 "summary": "Get Locations",
                 "description": "Retrieve a paginated list of locations with optional filters",
-                "operationId": "ba96d1a0969b100a44c4a7c254369c0d",
+                "operationId": "be4dfb0033fd6ab0a556e9b99ca09515",
                 "parameters": [
                     {
                         "name": "company_id",
@@ -1944,13 +1987,13 @@
             }
         },
         "/api/truefoods-sanifu/get/raw-materials": {
-            "post": {
+            "get": {
                 "tags": [
                     "Items"
                 ],
                 "summary": "Get Raw Materials",
                 "description": "Retrieve a paginated list of raw materials. Raw materials are NetSuite Inventory Items only; assembly items (finished goods) are excluded",
-                "operationId": "cf6af3a29a7fbacfd12873a80675c616",
+                "operationId": "32b958363fcb07de40b017b5bf7fc468",
                 "parameters": [
                     {
                         "name": "company_id",
@@ -2112,13 +2155,13 @@
             }
         },
         "/api/truefoods-sanifu/get/vendors": {
-            "post": {
+            "get": {
                 "tags": [
                     "Vendors"
                 ],
                 "summary": "Get Vendors",
                 "description": "Retrieve a paginated list of vendors with optional filters",
-                "operationId": "ebc6fac2cb2e118a7ab1d306269bb24d",
+                "operationId": "d743fe511661be584a57282b00698ebb",
                 "parameters": [
                     {
                         "name": "company_id",

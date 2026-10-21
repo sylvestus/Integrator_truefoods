@@ -20,7 +20,7 @@ class SanifuCustomersController extends Controller
     /**
      * Get customers from NetSuite using ss_rl_get_customers RESTlet
      *
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/truefoods-sanifu/get/customers",
      *     tags={"Customers"},
      *     summary="Get Customers",
@@ -97,8 +97,8 @@ class SanifuCustomersController extends Controller
             if (!empty($phone)) {
                 $url .= "&phone=" . urlencode($phone);
             }
-            if (!empty($isInactive)) {
-                $url .= "&isInactive=" . ($isInactive ? 'true' : 'false');
+            if ($isInactive === true || $isInactive === 'true') {
+                $url .= "&isInactive=true";
             }
             if (!empty($subsidiary)) {
                 $url .= "&subsidiary=" . urlencode($subsidiary);
@@ -167,7 +167,7 @@ class SanifuCustomersController extends Controller
     /**
      * Get customer purchase history from NetSuite using ss_rl_get_customer_purchases RESTlet
      *
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/truefoods-sanifu/get/customer-purchases",
      *     tags={"Customers"},
      *     summary="Get Customer Purchases",
@@ -816,25 +816,19 @@ class SanifuCustomersController extends Controller
     /**
      * Get shipping addresses from NetSuite using ss_rl_get_shipping_addresses RESTlet
      *
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/truefoods-sanifu/get/shipping-addresses",
      *     tags={"Customers"},
      *     summary="Get Shipping Addresses",
      *     description="Retrieve a paginated list of shipping addresses with optional filters",
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(
-     *             required={"company_id","environment"},
-     *             @OA\Property(property="company_id", type="integer", description="(mandatory) Company identifier"),
-     *             @OA\Property(property="environment", type="string", enum={"sandbox","production"}, description="(mandatory) Environment type"),
-     *             @OA\Property(property="page", type="integer", default=1, description="Page number for pagination"),
-     *             @OA\Property(property="pageSize", type="integer", default=50, description="Number of records per page (max 1000)"),
-     *             @OA\Property(property="customerId", type="string", description="Filter by customer internal ID"),
-     *             @OA\Property(property="country", type="string", description="Filter by country code (e.g., KE, US)"),
-     *             @OA\Property(property="city", type="string", description="Filter by city name (contains)"),
-     *             @OA\Property(property="defaultShipping", type="boolean", description="Filter by default shipping addresses only")
-     *         )
-     *     ),
+     *     @OA\Parameter(name="company_id", in="query", required=true, @OA\Schema(type="integer"), example=6, description="(mandatory) Company identifier"),
+     *     @OA\Parameter(name="environment", in="query", required=true, @OA\Schema(type="string", enum={"sandbox","production"}), example="sandbox", description="(mandatory) Environment type"),
+     *     @OA\Parameter(name="page", in="query", required=false, @OA\Schema(type="integer", default=1), example=1, description="Page number for pagination"),
+     *     @OA\Parameter(name="pageSize", in="query", required=false, @OA\Schema(type="integer", default=50), example=50, description="Number of records per page (max 1000)"),
+     *     @OA\Parameter(name="customerId", in="query", required=false, @OA\Schema(type="string"), description="Filter by customer internal ID"),
+     *     @OA\Parameter(name="country", in="query", required=false, @OA\Schema(type="string"), description="Filter by country code (e.g., KE, US)"),
+     *     @OA\Parameter(name="city", in="query", required=false, @OA\Schema(type="string"), description="Filter by city name (contains)"),
+     *     @OA\Parameter(name="defaultShipping", in="query", required=false, @OA\Schema(type="boolean"), description="Filter by default shipping addresses only"),
      *     security={{"bearerAuth":{}}},
      *     @OA\Response(response=200, description="Successful response"),
      *     @OA\Response(response=400, description="Bad request"),
@@ -895,7 +889,7 @@ class SanifuCustomersController extends Controller
                 $url .= "&city=" . urlencode($city);
             }
             if ($defaultShipping !== '') {
-                $url .= "&defaultShipping=" . ($defaultShipping ? 'true' : 'false');
+                $url .= "&defaultShipping=" . (($defaultShipping === true || $defaultShipping === 'true') ? 'true' : 'false');
             }
 
             $method = "GET";

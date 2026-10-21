@@ -20,7 +20,7 @@ class SanifuRawMaterialsController extends Controller
     /**
      * Get raw materials (inventory items only) using vw_rl_get_raw_materials RESTlet
      *
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/truefoods-sanifu/get/raw-materials",
      *     tags={"Items"},
      *     summary="Get Raw Materials",

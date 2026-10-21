@@ -21,7 +21,7 @@ class SanifuAccountsController extends Controller
      * Get GL accounts from NetSuite using vw_rl_get_accounts RESTlet.
      * Defaults to Expense accounts, used for vendor services.
      *
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/truefoods-sanifu/get/accounts",
      *     tags={"Accounts"},
      *     summary="Get Accounts",

@@ -20,7 +20,7 @@ class SanifuLocationsController extends Controller
     /**
      * Get locations from NetSuite using vw_rl_get_locations RESTlet
      *
-     * @OA\Post(
+     * @OA\Get(
      *     path="/api/truefoods-sanifu/get/locations",
      *     tags={"Locations"},
      *     summary="Get Locations",
