@@ -280,11 +280,15 @@ define(['N/query', 'N/log'], function (query, log) {
 
             var rows = [];
             if (offset < totalRecords) {
-                // OFFSET/FETCH values are validated integers, so they are inlined.
+                // SuiteQL ignores OFFSET/FETCH (every page came back as page 1), so the
+                // page is windowed with ROWNUM. Bounds are validated integers, so they are inlined.
                 rows = query.runSuiteQL({
-                    query: 'SELECT ' + SELECT_COLUMNS + ' ' + FROM_CLAUSE + where.clause +
+                    query: 'SELECT * FROM (' +
+                        'SELECT p.*, ROWNUM AS rn FROM (' +
+                        'SELECT ' + SELECT_COLUMNS + ' ' + FROM_CLAUSE + where.clause +
                         ' ORDER BY l.name, l.id' +
-                        ' OFFSET ' + offset + ' ROWS FETCH NEXT ' + pageSize + ' ROWS ONLY',
+                        ') p WHERE ROWNUM <= ' + (offset + pageSize) +
+                        ') WHERE rn > ' + offset,
                     params: where.values
                 }).asMappedResults();
             }

@@ -1986,6 +1986,271 @@
                 ]
             }
         },
+        "/api/truefoods-sanifu/create/purchase-order": {
+            "post": {
+                "tags": [
+                    "Purchase Orders"
+                ],
+                "summary": "Create Purchase Order (LPO)",
+                "description": "Create a new purchase order (LPO) for a vendor. At least one line is required in items (stock / raw materials) or expenses (services charged to an expense account).",
+                "operationId": "d9883f2c0766843a36ae90a7001ab02b",
+                "parameters": [
+                    {
+                        "name": "company_id",
+                        "in": "query",
+                        "description": "(mandatory) Company identifier",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 6
+                    },
+                    {
+                        "name": "environment",
+                        "in": "query",
+                        "description": "(mandatory) Environment type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sandbox",
+                                "production"
+                            ]
+                        },
+                        "example": "sandbox"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "company_id",
+                                    "environment",
+                                    "vendorId",
+                                    "tranDate"
+                                ],
+                                "properties": {
+                                    "company_id": {
+                                        "description": "(mandatory) Company identifier",
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "environment": {
+                                        "description": "(mandatory) Environment type",
+                                        "type": "string",
+                                        "enum": [
+                                            "sandbox",
+                                            "production"
+                                        ],
+                                        "example": "sandbox"
+                                    },
+                                    "vendorId": {
+                                        "description": "(mandatory) Vendor internal ID (see get/vendors)",
+                                        "type": "integer",
+                                        "example": 2045
+                                    },
+                                    "tranDate": {
+                                        "description": "(mandatory) Transaction date (YYYY-MM-DD)",
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-11-02"
+                                    },
+                                    "externalId": {
+                                        "description": "Sanifu LPO number. NetSuite rejects a second purchase order with the same externalId, which prevents duplicates on retries",
+                                        "type": "string",
+                                        "example": "LPO-000123"
+                                    },
+                                    "tranId": {
+                                        "description": "Document number (only when NetSuite auto-numbering is off)",
+                                        "type": "string"
+                                    },
+                                    "dueDate": {
+                                        "description": "Expected receipt date (YYYY-MM-DD)",
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-11-16"
+                                    },
+                                    "memo": {
+                                        "description": "Purchase order memo/notes",
+                                        "type": "string",
+                                        "example": "Monthly flour order"
+                                    },
+                                    "subsidiary": {
+                                        "description": "Subsidiary ID",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "location": {
+                                        "description": "Receiving location ID (see get/locations)",
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "department": {
+                                        "description": "Division ID (see get/divisions)",
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "classId": {
+                                        "description": "Cost center ID (see get/cost-centers)",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "currency": {
+                                        "description": "Currency ID (defaults to the vendor's currency)",
+                                        "type": "integer"
+                                    },
+                                    "terms": {
+                                        "description": "Payment terms ID (defaults to the vendor's terms)",
+                                        "type": "integer"
+                                    },
+                                    "employee": {
+                                        "description": "Requestor / buyer employee ID",
+                                        "type": "integer"
+                                    },
+                                    "approvalStatus": {
+                                        "description": "1 = Pending Approval, 2 = Approved. Leave out to use the account's approval workflow",
+                                        "type": "integer",
+                                        "enum": [
+                                            1,
+                                            2
+                                        ]
+                                    },
+                                    "items": {
+                                        "description": "Item lines (stock / raw materials, see get/raw-materials)",
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "itemId",
+                                                "quantity"
+                                            ],
+                                            "properties": {
+                                                "itemId": {
+                                                    "description": "(mandatory) Item ID",
+                                                    "type": "integer",
+                                                    "example": 812
+                                                },
+                                                "quantity": {
+                                                    "description": "(mandatory) Quantity",
+                                                    "type": "number",
+                                                    "example": 20
+                                                },
+                                                "rate": {
+                                                    "description": "Unit cost (defaults to the item's purchase price)",
+                                                    "type": "number",
+                                                    "example": 3500
+                                                },
+                                                "amount": {
+                                                    "description": "Line total amount",
+                                                    "type": "number",
+                                                    "example": 70000
+                                                },
+                                                "units": {
+                                                    "description": "Unit of measure ID (defaults to the item's purchase unit)",
+                                                    "type": "integer"
+                                                },
+                                                "description": {
+                                                    "description": "Line description",
+                                                    "type": "string",
+                                                    "example": "Wheat flour 50kg"
+                                                },
+                                                "taxCode": {
+                                                    "description": "Tax code ID",
+                                                    "type": "integer",
+                                                    "example": 7
+                                                },
+                                                "location": {
+                                                    "description": "Line receiving location ID",
+                                                    "type": "integer",
+                                                    "example": 5
+                                                },
+                                                "department": {
+                                                    "description": "Line division ID",
+                                                    "type": "integer"
+                                                },
+                                                "classId": {
+                                                    "description": "Line cost center ID",
+                                                    "type": "integer"
+                                                },
+                                                "expectedReceiptDate": {
+                                                    "description": "Line expected receipt date (YYYY-MM-DD)",
+                                                    "type": "string",
+                                                    "format": "date"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "expenses": {
+                                        "description": "Expense lines (services charged to an expense account, see get/accounts)",
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "accountId",
+                                                "amount"
+                                            ],
+                                            "properties": {
+                                                "accountId": {
+                                                    "description": "(mandatory) Expense account ID",
+                                                    "type": "integer",
+                                                    "example": 612
+                                                },
+                                                "amount": {
+                                                    "description": "(mandatory) Line amount",
+                                                    "type": "number",
+                                                    "example": 15000
+                                                },
+                                                "memo": {
+                                                    "description": "Line memo",
+                                                    "type": "string",
+                                                    "example": "Transport"
+                                                },
+                                                "taxCode": {
+                                                    "description": "Tax code ID",
+                                                    "type": "integer",
+                                                    "example": 7
+                                                },
+                                                "location": {
+                                                    "description": "Line location ID",
+                                                    "type": "integer"
+                                                },
+                                                "department": {
+                                                    "description": "Line division ID",
+                                                    "type": "integer"
+                                                },
+                                                "classId": {
+                                                    "description": "Line cost center ID",
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Purchase order created successfully"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/truefoods-sanifu/get/raw-materials": {
             "get": {
                 "tags": [
@@ -2359,6 +2624,10 @@
         {
             "name": "Locations",
             "description": "Locations"
+        },
+        {
+            "name": "Purchase Orders",
+            "description": "Purchase Orders"
         },
         {
             "name": "Vendors",
