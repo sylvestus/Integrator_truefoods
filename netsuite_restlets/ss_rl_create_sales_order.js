@@ -3,7 +3,21 @@
  * @NScriptType Restlet
  * @NModuleScope SameAccount
  */
-define(['N/record', 'N/error'], (record, error) => {
+define(['N/record', 'N/error', 'N/search'], (record, error, search) => {
+
+    /**
+     * Get the terms assigned on the customer record.
+     * @param {string|number} customerId
+     * @returns {string|null} Terms internal ID, or null if the customer has none
+     */
+    const getCustomerTerms = (customerId) => {
+        const result = search.lookupFields({
+            type: search.Type.CUSTOMER,
+            id: customerId,
+            columns: ['terms']
+        });
+        return (result.terms && result.terms.length > 0) ? result.terms[0].value : null;
+    };
 
     /**
      * POST handler to create a sales order
@@ -53,12 +67,19 @@ define(['N/record', 'N/error'], (record, error) => {
                 ignoreFieldChange: true
             });
 
-            //Set external id
-            salesOrderRec.setValue({
-                fieldId: 'externalid',
-                value: requestBody.otherRefNum,
-                ignoreFieldChange: true
-            });
+            // Set external id. External IDs are shared across all transaction types, so prefix
+            // it to stop it clashing with an estimate or other transaction using the same otherRefNum.
+            if (requestBody.otherRefNum) {
+                const externalId = 'SO-' + requestBody.otherRefNum;
+                salesOrderRec.setValue({
+                    fieldId: 'externalid',
+                    value: externalId,
+                    ignoreFieldChange: true
+                });
+                log.audit('External ID set', 'externalid: ' + externalId + ' (otherRefNum: ' + requestBody.otherRefNum + ')');
+            } else {
+                log.audit('External ID not set', 'No otherRefNum in request');
+            }
 
             // Set header fields if provided
             setHeaderFields(salesOrderRec, requestBody);
@@ -227,7 +248,17 @@ define(['N/record', 'N/error'], (record, error) => {
 
         // Standard fields
         setFieldSafely('subsidiary', data.subsidiary);
-        setFieldSafely('terms', data.terms);
+        // Terms always come from the customer record. Any terms sent in the request are ignored.
+        try {
+            const customerTerms = getCustomerTerms(data.customerId);
+            if (data.terms !== undefined && data.terms !== null && data.terms !== '' && String(data.terms) !== String(customerTerms)) {
+                log.audit('Request terms ignored', 'Request sent terms ' + data.terms + '; using customer terms ' + customerTerms);
+            }
+            setFieldSafely('terms', customerTerms);
+            log.audit('Terms set from customer', 'Customer ' + data.customerId + ' terms: ' + customerTerms);
+        } catch (e) {
+            log.error('Error reading customer terms', e.message);
+        }
         setFieldSafely('salesrep', data.salesRep);
         setFieldSafely('department', data.department);
         setFieldSafely('class', data.classId);

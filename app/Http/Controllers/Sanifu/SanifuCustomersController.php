@@ -347,7 +347,7 @@ class SanifuCustomersController extends Controller
      *             @OA\Property(property="shipTo", type="integer", description="Internal ID of an address from the customer's address book (maps to NetSuite shipaddresslist)"),
      *             @OA\Property(property="shipDate", type="string", format="date", description="(mandatory) Ship date (YYYY-MM-DD)"),
      *             @OA\Property(property="otherRefNum", type="string", description="(mandatory) External reference number (e.g., PO number)"),
-     *             @OA\Property(property="terms", type="integer", description="Payment terms ID"),
+     *             @OA\Property(property="terms", type="integer", description="Ignored: terms always come from the customer record"),
      *             @OA\Property(property="salesRep", type="integer", description="Sales representative ID"),
      *             @OA\Property(property="department", type="integer", description="(mandatory) Department ID"),
      *             @OA\Property(property="classId", type="integer", description="Class ID"),

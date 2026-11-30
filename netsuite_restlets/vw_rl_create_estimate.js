@@ -68,7 +68,21 @@
  * @NScriptType Restlet
  * @NModuleScope Public
  */
-define(['N/record', 'N/log', 'N/error'], function (record, log, error) {
+define(['N/record', 'N/log', 'N/error', 'N/search'], function (record, log, error, search) {
+
+    /**
+     * Get the terms assigned on the customer record.
+     * @param {string|number} customerId
+     * @returns {string|null} Terms internal ID, or null if the customer has none
+     */
+    function getCustomerTerms(customerId) {
+        var result = search.lookupFields({
+            type:    search.Type.CUSTOMER,
+            id:      customerId,
+            columns: ['terms']
+        });
+        return (result.terms && result.terms.length > 0) ? result.terms[0].value : null;
+    }
 
     /**
      * Custom field mappings (TruFoods specific).
@@ -139,8 +153,16 @@ define(['N/record', 'N/log', 'N/error'], function (record, log, error) {
             setIfPresent(estimate, 'memo',              requestBody.memo);
             setIfPresent(estimate, 'tranid',            requestBody.tranId);
             setIfPresent(estimate, 'otherrefnum',       requestBody.otherRefNum);
-            setIfPresent(estimate, 'externalid',        requestBody.otherRefNum);
-            setIfPresent(estimate, 'terms',             requestBody.terms);
+            // External IDs are shared across all transaction types, so prefix the estimate's
+            // to stop it blocking the sales order later created with the same otherRefNum.
+            setIfPresent(estimate, 'externalid',        requestBody.otherRefNum ? 'EST-' + requestBody.otherRefNum : null);
+            // Terms always come from the customer record. Any terms sent in the request are ignored.
+            var customerTerms = getCustomerTerms(requestBody.customerId);
+            if (!isBlankValue(requestBody.terms) && String(requestBody.terms) !== String(customerTerms)) {
+                log.audit({ title: 'Request terms ignored', details: 'Request sent terms ' + requestBody.terms + '; using customer terms ' + customerTerms });
+            }
+            setIfPresent(estimate, 'terms',             customerTerms);
+            log.audit({ title: 'Terms set from customer', details: 'Customer ' + requestBody.customerId + ' terms: ' + customerTerms });
             setIfPresent(estimate, 'salesrep',          requestBody.salesRep);
             setIfPresent(estimate, 'department',        requestBody.department);
             setIfPresent(estimate, 'class',             requestBody.classId);
@@ -242,6 +264,10 @@ define(['N/record', 'N/log', 'N/error'], function (record, log, error) {
     // ------------------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------------------
+
+    function isBlankValue(value) {
+        return value === undefined || value === null || value === '';
+    }
 
     function setIfPresent(rec, fieldId, value) {
         if (value === undefined || value === null || value === '') return;
