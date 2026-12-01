@@ -145,8 +145,8 @@ define(['N/record', 'N/log', 'N/error'], function (record, log, error) {
             setIfPresent(po, 'terms',           requestBody.terms);
             setIfPresent(po, 'employee',        requestBody.employee);
             setIfPresent(po, 'location',        requestBody.location);
-            setIfPresent(po, 'department',      requestBody.department);
-            setIfPresent(po, 'class',           requestBody.classId);
+            setIfPresent(po, 'class',      requestBody.department);
+            setIfPresent(po, 'department',           requestBody.classId);
             setIfPresent(po, 'approvalstatus',  requestBody.approvalStatus);
 
             // Dates

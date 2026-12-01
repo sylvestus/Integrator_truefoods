@@ -42,7 +42,7 @@ class SanifuPurchaseOrdersController extends Controller
      *             @OA\Property(property="subsidiary", type="integer", example=1, description="Subsidiary ID"),
      *             @OA\Property(property="location", type="integer", example=5, description="Receiving location ID (see get/locations)"),
      *             @OA\Property(property="department", type="integer", example=2, description="Division ID (see get/divisions)"),
-     *             @OA\Property(property="classId", type="integer", example=1, description="Cost center ID (see get/cost-centers)"),
+     *             @OA\Property(property="division", type="integer", example=1, description="Division ID: the NetSuite cost center / class (see get/cost-centers)"),
      *             @OA\Property(property="currency", type="integer", description="Currency ID (defaults to the vendor's currency)"),
      *             @OA\Property(property="terms", type="integer", description="Payment terms ID (defaults to the vendor's terms)"),
      *             @OA\Property(property="employee", type="integer", description="Requestor / buyer employee ID"),
@@ -58,7 +58,7 @@ class SanifuPurchaseOrdersController extends Controller
      *                 @OA\Property(property="taxCode", type="integer", example=7, description="Tax code ID"),
      *                 @OA\Property(property="location", type="integer", example=5, description="Line receiving location ID"),
      *                 @OA\Property(property="department", type="integer", description="Line division ID"),
-     *                 @OA\Property(property="classId", type="integer", description="Line cost center ID"),
+     *                 @OA\Property(property="division", type="integer", description="Line division ID (NetSuite cost center / class)"),
      *                 @OA\Property(property="expectedReceiptDate", type="string", format="date", description="Line expected receipt date (YYYY-MM-DD)")
      *             )),
      *             @OA\Property(property="expenses", type="array", description="Expense lines (services charged to an expense account, see get/accounts)", @OA\Items(
@@ -69,7 +69,7 @@ class SanifuPurchaseOrdersController extends Controller
      *                 @OA\Property(property="taxCode", type="integer", example=7, description="Tax code ID"),
      *                 @OA\Property(property="location", type="integer", description="Line location ID"),
      *                 @OA\Property(property="department", type="integer", description="Line division ID"),
-     *                 @OA\Property(property="classId", type="integer", description="Line cost center ID")
+     *                 @OA\Property(property="division", type="integer", description="Line division ID (NetSuite cost center / class)")
      *             ))
      *         )
      *     ),
@@ -142,6 +142,25 @@ class SanifuPurchaseOrdersController extends Controller
                 'subsidiary', 'location', 'department', 'classId', 'currency', 'terms',
                 'employee', 'approvalStatus', 'items', 'expenses'
             ]);
+
+            // The API calls the cost center (class) "division"; the RESTlet expects it as classId.
+            // classId is still accepted for callers that already send it.
+            if ($request->filled('division')) {
+                $requestBody['classId'] = $request->division;
+            }
+            foreach (['items', 'expenses'] as $list) {
+                if (!empty($requestBody[$list]) && is_array($requestBody[$list])) {
+                    $requestBody[$list] = array_map(function ($line) {
+                        if (is_array($line) && array_key_exists('division', $line)) {
+                            if ($line['division'] !== null && $line['division'] !== '') {
+                                $line['classId'] = $line['division'];
+                            }
+                            unset($line['division']);
+                        }
+                        return $line;
+                    }, $requestBody[$list]);
+                }
+            }
 
             $method = "POST";
             $data = json_encode($requestBody);
