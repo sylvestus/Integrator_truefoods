@@ -694,7 +694,7 @@
                                         "type": "string"
                                     },
                                     "terms": {
-                                        "description": "Payment terms ID",
+                                        "description": "Ignored: terms always come from the customer record",
                                         "type": "integer"
                                     },
                                     "salesRep": {
@@ -1057,6 +1057,136 @@
                         "required": false,
                         "schema": {
                             "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/truefoods-sanifu/get/departments": {
+            "get": {
+                "tags": [
+                    "Departments"
+                ],
+                "summary": "Get Departments",
+                "description": "Retrieve a paginated list of departments (NetSuite cost centers / classes) with optional filters. Send departmentId as the classId value on sales orders, estimates and purchase orders",
+                "operationId": "c54a0c3fc0c5b3a4ec0edb77a024f562",
+                "parameters": [
+                    {
+                        "name": "company_id",
+                        "in": "query",
+                        "description": "(mandatory) Company identifier",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 6
+                    },
+                    {
+                        "name": "environment",
+                        "in": "query",
+                        "description": "(mandatory) Environment type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sandbox",
+                                "production"
+                            ]
+                        },
+                        "example": "sandbox"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        },
+                        "example": 1
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "description": "Number of records per page (max 1000)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 50
+                        },
+                        "example": 50
+                    },
+                    {
+                        "name": "departmentId",
+                        "in": "query",
+                        "description": "Filter by specific department internal ID",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "description": "Filter by department name or full name (contains)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "subsidiary",
+                        "in": "query",
+                        "description": "Filter by subsidiary internal ID (departments available to that subsidiary)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "parent",
+                        "in": "query",
+                        "description": "Filter by parent department internal ID",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "isInactive",
+                        "in": "query",
+                        "description": "true returns only inactive departments, false (default) only active ones",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    },
+                    {
+                        "name": "includeInactive",
+                        "in": "query",
+                        "description": "Return both active and inactive departments (overrides isInactive)",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
                         }
                     }
                 ],
@@ -1504,7 +1634,7 @@
                                         "type": "string"
                                     },
                                     "terms": {
-                                        "description": "Payment terms ID",
+                                        "description": "Ignored: terms always come from the customer record",
                                         "type": "integer"
                                     },
                                     "salesRep": {
@@ -2612,6 +2742,10 @@
         {
             "name": "Cost Centers",
             "description": "Cost Centers"
+        },
+        {
+            "name": "Departments",
+            "description": "Departments"
         },
         {
             "name": "Divisions",

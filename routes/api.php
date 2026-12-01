@@ -44,6 +44,7 @@ Route::middleware('auth:api')->group(function () {
     Route::match(['get', 'post'], 'truefoods-sanifu/get/accounts', [\App\Http\Controllers\Sanifu\SanifuAccountsController::class, 'getAccounts']);
     Route::match(['get', 'post'], 'truefoods-sanifu/get/divisions', [\App\Http\Controllers\Sanifu\SanifuDivisionsController::class, 'getDivisions']);
     Route::match(['get', 'post'], 'truefoods-sanifu/get/cost-centers', [\App\Http\Controllers\Sanifu\SanifuCostCentersController::class, 'getCostCenters']);
+    Route::match(['get', 'post'], 'truefoods-sanifu/get/departments', [\App\Http\Controllers\Sanifu\SanifuDepartmentsController::class, 'getDepartments']);
     Route::match(['get', 'post'], 'truefoods-sanifu/get/raw-materials', [\App\Http\Controllers\Sanifu\SanifuRawMaterialsController::class, 'getRawMaterials']);
 
 
